@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 가계부</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>내 가계부</h1>
+    </header>
+
+    <!-- 내역 입력 -->
+    <section class="input-section">
+      <h2>내역 입력</h2>
+      <div class="input-form">
+        <div class="input-group">
+          <label for="date">날짜</label>
+          <input type="date" id="date">
+        </div>
+
+        <div class="input-group">
+          <label for="type">구분</label>
+          <select id="type">
+            <option value="지출">지출</option>
+            <option value="수입">수입</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="category">카테고리</label>
+          <select id="category"></select>
+        </div>
+
+        <div class="input-group">
+          <label for="content">내용</label>
+          <input type="text" id="content" placeholder="내용 입력">
+        </div>
+
+        <div class="input-group">
+          <label for="amount">금액</label>
+          <input type="number" id="amount" placeholder="금액 입력" min="1">
+        </div>
+
+        <button id="addButton" type="button">내역 등록</button>
+      </div>
+    </section>
+
+    <!-- 수입, 지출, 잔액 -->
+    <section class="summary-section">
+      <div class="summary-card">
+        <span class="summary-label">총수입</span>
+        <strong id="totalIncome" class="income">0원</strong>
+      </div>
+
+      <div class="summary-card">
+        <span class="summary-label">총지출</span>
+        <strong id="totalExpense" class="expense">0원</strong>
+      </div>
+
+      <div class="summary-card balance-card">
+        <span class="summary-label">잔액</span>
+        <strong id="balance">0원</strong>
+      </div>
+    </section>
+
+    <!-- 적자 경고 -->
+    <div id="balanceWarning" class="balance-warning">
+      ⚠ 지출이 수입보다 많아요
+    </div>
+
+    <!-- 내역 목록 -->
+    <section class="list-section">
+      <h2>내역 목록</h2>
+
+      <div id="transactionList" class="transaction-list">
+        <p class="empty-message">아직 내역이 없어요</p>
+      </div>
+
+      <!-- 내역 건수 및 전체 삭제 -->
+      <div class="transaction-counts">
+        <span id="totalCount">내역 총 0건</span>
+
+        <div class="count-details">
+          <span id="incomeCount" class="income">수입 0건</span>
+          <span id="expenseCount" class="expense">지출 0건</span>
+        </div>
+
+        <button id="deleteAllButton" type="button">전체 삭제</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

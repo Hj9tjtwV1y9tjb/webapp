@@ -1,0 +1,355 @@
+/* 기본 설정 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px;
+  background-color: #edf6fc;
+  color: #263445;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* 제목 */
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #2c4a66;
+}
+
+/* 입력 카드 */
+.input-section,
+.list-section {
+  padding: 26px;
+  background-color: #ffffff;
+  border: 1px solid #e4eef6;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(60, 100, 130, 0.06);
+}
+
+.input-section {
+  margin-bottom: 22px;
+}
+
+.input-section h2,
+.list-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 19px;
+}
+
+/* 입력 폼 */
+.input-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 130px;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #65788b;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #dce7ef;
+  border-radius: 10px;
+  background-color: #f9fcfe;
+  color: #263445;
+  font-size: 14px;
+  outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #75acd4;
+  box-shadow: 0 0 0 3px rgba(117, 172, 212, 0.15);
+}
+
+/* 등록 버튼 */
+#addButton {
+  height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 10px;
+  background-color: #35b779;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#addButton:hover {
+  background-color: #279c62;
+}
+
+/* 수입, 지출, 잔액 */
+.summary-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e4eef6;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(60, 100, 130, 0.06);
+}
+
+.summary-label {
+  color: #8493a2;
+  font-size: 13px;
+}
+
+.summary-card strong {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.income {
+  color: #3987d6;
+}
+
+.expense {
+  color: #e05252;
+}
+
+.balance-card strong {
+  color: #2c4a66;
+}
+
+.balance-card strong.expense {
+  color: #e05252;
+}
+
+/* 적자 경고 */
+.balance-warning {
+  display: none;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  background-color: #fff0f0;
+  color: #d64545;
+  border: 1px solid #ffd5d5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 내역 목록 */
+.list-section {
+  min-height: 300px;
+}
+
+.transaction-list {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* 내역 테이블 */
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #edf1f5;
+  text-align: center;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.transaction-table th {
+  background-color: #f2f8fc;
+  color: #647b8f;
+  font-weight: bold;
+}
+
+.transaction-table td {
+  color: #36485a;
+}
+
+.transaction-table th:nth-child(1),
+.transaction-table td:nth-child(1) {
+  width: 15%;
+}
+
+.transaction-table th:nth-child(2),
+.transaction-table td:nth-child(2) {
+  width: 10%;
+}
+
+.transaction-table th:nth-child(3),
+.transaction-table td:nth-child(3) {
+  width: 15%;
+}
+
+.transaction-table th:nth-child(4),
+.transaction-table td:nth-child(4) {
+  width: 23%;
+}
+
+.transaction-table th:nth-child(5),
+.transaction-table td:nth-child(5) {
+  width: 25%;
+}
+
+.transaction-table th:nth-child(6),
+.transaction-table td:nth-child(6) {
+  width: 12%;
+}
+
+/* 금액 */
+.amount-cell {
+  text-align: right !important;
+  font-weight: bold;
+}
+
+/* 삭제 */
+.delete-cell {
+  text-align: center !important;
+}
+
+.delete-button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 7px;
+  background-color: #edf1f5;
+  color: #68798a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #ffe8e8;
+  color: #d64545;
+}
+
+/* 내역이 없을 때 */
+.empty-message {
+  padding: 65px 20px;
+  text-align: center;
+  color: #a0afbd;
+  font-size: 14px;
+}
+
+/* 내역 건수 요약 */
+.transaction-counts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 15px 4px 2px;
+  border-top: 1px solid #edf1f5;
+  color: #7b8b9b;
+  font-size: 13px;
+}
+
+.count-details {
+  display: flex;
+  gap: 18px;
+  font-weight: bold;
+}
+
+/* 전체 삭제 버튼 */
+#deleteAllButton {
+  padding: 8px 13px;
+  border: 1px solid #f0d5d5;
+  border-radius: 8px;
+  background-color: #fff5f5;
+  color: #d64545;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#deleteAllButton:hover {
+  background-color: #ffe5e5;
+  border-color: #e9bcbc;
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  .input-section,
+  .list-section {
+    padding: 20px;
+  }
+
+  .input-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #addButton {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+
+  .summary-section {
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 15px 12px;
+  }
+
+  .summary-card strong {
+    font-size: 17px;
+  }
+
+  .transaction-table {
+    min-width: 650px;
+  }
+
+  .transaction-counts {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .count-details {
+    gap: 15px;
+  }
+
+  #deleteAllButton {
+    align-self: flex-end;
+  }
+}
