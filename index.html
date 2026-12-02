@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,15 +8,65 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
+
+  <!-- 로그인 / 회원가입 화면 -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <h1>내 가계부</h1>
+      <p id="authDescription">로그인하고 가계부를 관리하세요.</p>
+
+      <form id="authForm">
+        <div class="input-group">
+          <label for="authEmail">이메일</label>
+          <input
+            type="email"
+            id="authEmail"
+            placeholder="이메일 입력"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="authPassword">비밀번호</label>
+          <input
+            type="password"
+            id="authPassword"
+            placeholder="비밀번호 입력"
+            required
+            minlength="6"
+          >
+        </div>
+
+        <button id="authSubmitButton" type="submit">
+          로그인
+        </button>
+      </form>
+
+      <p id="authMessage" class="auth-message"></p>
+
+      <button id="authToggleButton" class="auth-toggle" type="button">
+        계정이 없으신가요? 회원가입
+      </button>
+    </div>
+  </section>
+
+
+  <!-- 로그인 후 가계부 화면 -->
+  <main id="appScreen" class="app" hidden>
+
     <header class="header">
-      <h1>가계부</h1>
-	              
+      <div class="header-top">
+        <h1>내 가계부</h1>
+        <button id="logoutButton" type="button">
+          로그아웃
+        </button>
+      </div>
     </header>
 
     <!-- 내역 입력 -->
     <section class="input-section">
       <h2>내역 입력</h2>
+
       <div class="input-form">
         <div class="input-group">
           <label for="date">날짜</label>
@@ -49,6 +100,7 @@
       </div>
     </section>
 
+
     <!-- 수입, 지출, 잔액 -->
     <section class="summary-section">
       <div class="summary-card">
@@ -67,10 +119,12 @@
       </div>
     </section>
 
+
     <!-- 적자 경고 -->
     <div id="balanceWarning" class="balance-warning">
       ⚠ 지출이 수입보다 많아요
     </div>
+
 
     <!-- 내역 목록 -->
     <section class="list-section">
@@ -92,8 +146,15 @@
         <button id="deleteAllButton" type="button">전체 삭제</button>
       </div>
     </section>
+
   </main>
 
+
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 가계부 JavaScript -->
   <script src="script.js"></script>
+
 </body>
 </html>
